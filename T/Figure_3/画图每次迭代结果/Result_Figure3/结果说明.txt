@@ -1,0 +1,12 @@
+由同目录上一级 ht_T_phase.m 自动绘制，六张图分别保存。
+
+Figure 3(b)：T_phase_k0_b.png / .fig，数据 TSUM0912_0.mat，初始相图。
+Figure 3(c)：T_phase_k1_c.png / .fig，数据 TSUM0912_1.mat，第 1 次迭代。
+Figure 3(d)：T_phase_k2_d.png / .fig，数据 TSUM0912_2.mat，第 2 次迭代。
+Figure 3(e)：T_phase_k3_e.png / .fig，数据 TSUM0912_3.mat，第 3 次迭代。
+Figure 3(f)：T_phase_k4_f.png / .fig，数据 TSUM0912_4.mat，第 4 次迭代。
+Figure 3(g)：T_phase_corrected_g.png / .fig，数据 TSUM0912_5.mat，校正结果。
+
+每个数据文件均取 SUM 最后一行的结果。
+保留原脚本 iter==5 时对相态 4 和 41 的显示筛选；未修改 MAT 中的参数点及能量。
+PNG 分辨率为 300 dpi，FIG 可在 MATLAB 中继续编辑。

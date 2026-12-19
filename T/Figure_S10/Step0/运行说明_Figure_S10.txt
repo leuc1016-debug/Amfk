@@ -1,0 +1,28 @@
+Figure S10 初始样本点图：已确认的入口
+
+在 MATLAB 中运行：
+    plot_phase2_all_iterations_matched_style
+
+入口文件：Repository/T\Figure_S10\Step0\plot_phase2_all_iterations_matched_style.m
+输出文件夹：Repository/T\Figure_S10\Step0\output\phase2_all_iterations_matched_style
+主图：iter0_phase2.png；可编辑图：iter0_phase2.fig。
+
+来源：Original source archive/T_final_code\T1010 1208 0801修\T_err\TCode 0913 样本点\MATLAB复现\plot_phase2_all_iterations_matched_style.m
+原始结果图：Original source archive/T_final_code\T1010 1208 0801修\T_err\TCode 0913 样本点\MATLAB复现\output\phase2_all_iterations_matched_style\iter0_phase2.png
+
+核验依据：从 Figure_S10/Tsample_initial.pdf 提取的内嵌图片为
+2000 × 1500 像素，与上述原始 iter0_phase2.png 的 RGB 像素完全相同。
+图中 13 个红色初始稀疏点 + 24 个黑色边界点 = 37 个位置。
+坐标按原文件完整精度保留，包括 0.50625 和 0.516875。
+
+本目录副本将 for it=0:4 改成 for it=0，并将统计数组同步限定为一次迭代。
+原始坐标、红黑圆点样式、坐标范围、字体和导出代码保持不变。
+函数默认从本目录 TSUM0912_0.mat 读取历史数据，初始图的 37 个绘图位置
+由脚本中的 sparse_fb_chi 与 bdy 明确给出；不是从旧的 17 点列表生成。
+当前入口设置 Visible='on'，直接显示图片；PNG/FIG导出行已注释，需导出时可启用该行。点集和统计仍写入输出目录。
+
+旧 ht_step0_sparse.m、ht_step0_11.m、ht_step0_11new.m 是另一组旧边界点版本，
+不对应这张论文图；保留供溯源。MATLAB复现/plot_iter0_phase2_separated.m
+虽含 13+24 个相同位置，但使用蓝圆点/红三角、有图例标题，样式也不对应论文。
+
+原始源码及逐像素比对记录：Internal audit archive (not distributed)/t_s10_true_source_20261217

@@ -1,0 +1,38 @@
+T 系统主程序与局部 SCFT 能量修正
+
+入口：SUM_mainT0415.m。
+可在 MATLAB 中直接运行，入口会切换到本文件夹。Data、UQLab_Rel2.1.0 和 dace 位于上一级 T 目录。
+不要递归添加整个 T/Final Amfk Code 目录，避免其他 Figure_* 子目录中的同名函数覆盖当前版本。
+
+默认显示七个窗口：k=0:4 的五张相图、离散背景点图、校准并光滑后的最终相图。
+原有局部更新过程中的中间图保持关闭。
+
+绘图与校准文件：
+1. plot_final_background_points.m
+   读取工作区 SUM{end,3:4} 和 m_list；在步长 0.01 的背景网格上绘图，圈出 41 相位置。
+   输出 T_background。可在主程序完成后单独运行。
+2. main_scft.m
+   自动调用上述背景点绘图文件，识别未训练的两相能量记录、比较能量，再完成局部标签替换。
+   主程序已经在 k=4 后调用它；也可在工作区已有 SUM、m_list 时单独运行。
+   输出 SCFT_correction。additional_records 是待补记录清单，comparison 是逐点比较表，
+   regions 是各连通局部的处理方式，corrected_labels 是局部替换后的相标签。
+
+3. plot_scft_phase_smooth.m
+   由 main_scft 在校准完成后调用，直接显示光滑相图；输入为 SCFT_correction.corrected_labels。
+   输出 SCFT_display；仅改变显示副本，不修改能量、训练集和校准标签，不保存图片。
+   单独调用：SCFT_display = plot_scft_phase_smooth(SCFT_correction);
+
+当前数据的结果：
+41 相占 23 个背景位置，需要 46 条两相能量记录。
+相态 4 已训练 7 条、相态 41 已训练 5 条，因此待补 16+18=34 条记录。
+“34”按相态和坐标组合计数，不表示 34 个不同参数位置。
+现有 Data4_5.mat / Data41_5.mat 中可取得其中 32 条；(chi,f_B)=(0.29,0.37) 两相能量均缺失。
+Available=false、StoredEnergy=NaN 表示缺项，不用插值能量冒充 SCFT 结果。
+
+
+
+
+时间统计：命令窗口列出初始建模 k=0 和第 1～4 次迭代的总、在线、离线时间。
+在线为训练后的 gPC/MFK 预测（含不确定性），离线 = 总计算时间 - 在线时间。
+T_TIMING.updates 保存第 1～4 次迭代合计；T_TIMING.overall 另含初始建模。
+不计工具箱初始化、绘图、历史 SCFT 求解及末尾的 SCFT 校准；原校准调用保留。

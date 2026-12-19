@@ -1,0 +1,33 @@
+Figure 5：保留的入口与配套文件
+
+先将 MATLAB 当前目录切换到本 gPC 文件夹，分别运行以下三个已有入口。
+
+图 5(a)、(b)：main_gPC_MFK_trainset.m
+输出：trainsetgPCMFk/gPC_train.png、trainsetgPCMFk/MFK_train.png
+输入：Train1/2/3/5.mat、exist_noexist_boundary.mat。
+
+图 5(c)：main_gPC_MFK_sparse_step2.m
+输出：trainsetgPCMFk/gPC_sparse.png
+输入：sparsepoint.mat、exist_noexist_boundary.mat、train_interp_Data1/2/3/5.mat。
+
+图 5(d)：main_gPC_MFKmaximin_step2.m
+输出：trainsetgPCMFk/MFK_Maximin.png
+输入：exist_noexist_boundary.mat、train_interp_Data1/2/3/5.mat。
+
+版本核对：论文的 notitle_gPC_MFK 2.pdf 中 (c,d) 来自 2026-09-18 更新的图。
+两个 step2 文件的边界和绘图结果与该版本对应。原先归档说明列出的 sparsepoint_interp 和 interp_global_maximin 是较早版本，不能直接替代这两个绘图入口。
+当前 main_gPC_MFKmaximin_step2.m 设置 num_train=50；各相态经过存在性边界筛选后，实际有效训练点可能少于50。
+
+公共函数：MF_Kriging_uq2.m、gPC_le.m、select_lf_points0601.m、select_lf_points_maximin.m、ht_sc_AB3.m、ht_boundary.m。
+DACE：保留 dace/dace 原工具箱。
+UQLab：共享使用 ../../UQLab_Rel2.1.0（即 Final Amfk Code/AB/UQLab_Rel2.1.0），无需在本目录重复复制。
+
+2026-12-15 清理：移除旧入口、未引用数据、中间缓存及边界预处理输出。
+三个保留入口仅修正 UQLab 相对路径、去掉重复创建的空图窗，并注释非 Figure 5 对应的额外对照图。
+未新增 MATLAB 程序；未修改保留入口的拟合函数、训练数据、选点参数、边界设置或论文参考 PDF。
+已实际运行检查四张对应子图能够生成。
+
+清理前完整备份：
+Internal audit archive (not distributed)/figure5_cleanup\gPC_before_cleanup.zip
+
+发布副本说明：四张图固定为1449×1085像素，内部坐标框比例约1.50:1，三个入口均不显示标题。

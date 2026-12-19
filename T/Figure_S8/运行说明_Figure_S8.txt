@@ -1,0 +1,27 @@
+Figure S8 绘图入口说明
+
+发布副本保留原绘图逻辑，仅修正路径及可选SVG处理；MAT 数据未改动。
+
+Step0：plot_iter0_phase1.m、plot_iter0_phase9.m、plot_iter0_phase5.m、plot_iter0_phase6.m、plot_iter0_phase7.m
+Step1_1229：plot_iter1_phase1.m、plot_iter1_phase9.m、plot_iter1_phase5.m、plot_iter1_phase6.m、plot_iter1_phase7.m
+Step2_1229：plot_iter2_phase1.m、plot_iter2_phase9.m、plot_iter2_phase5.m、plot_iter2_phase6.m、plot_iter2_phase7.m
+Step3_1229：plot_iter3_phase1.m、plot_iter3_phase9.m、plot_iter3_phase5.m、plot_iter3_phase6.m、plot_iter3_phase7.m
+Step4_1229：plot_iter4_phase1.m、plot_iter4_phase9.m
+
+相态索引：phase1=Squ（4），phase9=Dia（41），phase5=Hex（63），phase6=Hex8（88），phase7=D-Pen（521）。
+第4步只保留 Figure S8 中继续新增样本的 Squ、Dia，采用原有 newphaseSqu-Dia 光滑背景版本。
+
+用法：在 MATLAB 中打开上述任意 plot_iterK_phaseJ.m，点击运行。
+请保留 Step0 至 Step4_1229 的相邻目录结构；配套函数会读取这五步数据以重建历史点和新增点。
+普通版输出 PNG 到当前 Step 目录的 output/panels；第4步光滑版还保存 FIG。
+每个 Step 内的 reproduce_training_samples.m 是被调用的函数，请使用 plot_iterK_phaseJ.m 作为入口。
+reproduce_training_samples('all') 可以生成各面板；未包含旧 Ttrainsample*total.svg 模板时跳过整体SVG替换。原有SVG排版目录中的参考图保持不变。
+
+原有 MATLAB复现 换背景图 和 newphaseSqu-Dia 文件夹保留。两者含同名函数，请避免对 Figure_S8 使用 addpath(genpath(...))；直接运行对应 Step 的单图入口即可。
+这些 m 文件生成单独的样本图；表格框线、Total(New)文字及整体排版仍以原有 SVG/PDF 为准。
+
+源码来源：
+Original source archive/T_final_code\版本二TAMFK_code_改子区域选点\MATLAB复现 换背景图
+Original source archive/T_final_code\版本二TAMFK_code_改子区域选点\MATLAB复现\newphaseSqu-Dia
+
+发布副本已补齐 Step4_1229/TSUM0912_4.mat，与 Figure_3 中对应历史文件内容一致。

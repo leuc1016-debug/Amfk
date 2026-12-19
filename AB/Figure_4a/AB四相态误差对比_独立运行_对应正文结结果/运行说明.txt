@@ -1,0 +1,6 @@
+运行说明
+在 MATLAB 中将当前文件夹切换到本文件夹，再运行 local_ABselect_Hisstep3_boundary.m。
+原脚本及9个MAT数据文件均原样复制，已校验文件哈希。
+calculate_iter_error 和 lockMainAxesBox 是脚本内的局部函数，无需额外文件。
+原脚本的 exportgraphics 命令处于注释状态，运行会显示图形但不会自动保存图片；末尾 saved 提示不代表实际导出。
+Result0405 已预建，便于需要时启用原导出命令。

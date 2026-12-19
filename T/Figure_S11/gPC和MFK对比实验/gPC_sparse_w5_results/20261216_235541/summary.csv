@@ -1,0 +1,10 @@
+PhaseCode,Phase,Candidates,TrainPoints,TestPoints
+4,Squ,89,25,12567
+11,Sme,89,89,32531
+36,Tri,89,32,14139
+52,Pen,89,31,9395
+63,Hex,89,19,10033
+88,Hex8,89,20,6764
+521,D-Pen,89,30,14497
+4110,Hex10,89,9,3158
+41,Dia,89,25,12667
